@@ -11,7 +11,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
 });
 
-const API = "http://localhost:5000";
+const API = "https://smart-ngo.onrender.com";
 
 const categoryIcons = {
   water: "💧",
