@@ -1,10 +1,15 @@
+require('dotenv').config(); // ✅ MUST be first
+
 const express = require('express');
 const cors = require('cors');
 const { v4: uuidv4 } = require('uuid');
 const Groq = require('groq-sdk');
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: "*"
+})); // ✅ FIXED for deployment
+
 app.use(express.json());
 
 const { router: taskRoutes } = require('./routes/tasks');
@@ -18,9 +23,17 @@ app.use('/api/volunteers', volunteerRoutes);
 
 app.get('/', (req, res) => res.send('Smart NGO API running'));
 
-require('dotenv').config();
-
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
+
+// ✅ FIXED: safe initialization (no crash on deploy)
+if (!GROQ_API_KEY) {
+  console.warn("⚠️ GROQ_API_KEY missing in environment variables");
+}
+
+const groq = new Groq({
+  apiKey: GROQ_API_KEY,
+});
+
 app.post('/api/chat', async (req, res) => {
   const { message, context } = req.body;
   try {
@@ -32,8 +45,10 @@ app.post('/api/chat', async (req, res) => {
       ],
       max_tokens: 500
     });
+
     const reply = completion.choices[0].message.content;
     res.json({ reply });
+
   } catch (err) {
     console.log('Groq error:', err.message);
     res.status(500).json({ reply: 'Sorry, I could not process that.' });
@@ -42,6 +57,7 @@ app.post('/api/chat', async (req, res) => {
 
 async function loadSeedData() {
   const { data: existingVolunteers } = await supabase.from('volunteers').select('id');
+
   if (existingVolunteers && existingVolunteers.length > 0) {
     console.log('Data already exists, skipping seed.');
     return;
@@ -62,6 +78,7 @@ async function loadSeedData() {
   const tasks = seedTasks.map(t => {
     const { category, urgency } = classifyTask(t.text);
     const trustScore = t.source === 'AI' ? calculateTrustScore(t.text, t.location) : 100;
+
     return {
       id: uuidv4(),
       text: t.text,
@@ -83,4 +100,8 @@ async function loadSeedData() {
 
 loadSeedData();
 
-app.listen(5000, () => console.log('Server on port 5000'));
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
