@@ -32,7 +32,7 @@ Database & Authentication: Supabase
 
 AI Integration: Groq API
 
-Deployment: Vercel
+Deployment: Vercel(frontend), Render(Backend)
 
 **Live Demo**
 
