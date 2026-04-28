@@ -11,13 +11,19 @@ async function getCoords(location) {
       headers: { 'User-Agent': 'SmartNGO/1.0' }
     });
     const data = await res.json();
+
     if (data.length > 0) {
-      return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+      return {
+        lat: parseFloat(data[0].lat),
+        lng: parseFloat(data[0].lon)
+      };
     }
   } catch (err) {
     console.log('Geocoding error:', err.message);
   }
-  return null;
+
+  // ✅ ONLY FIX: fallback instead of null
+  return { lat: 19.4256, lng: 72.8200 };
 }
 
 router.post('/', async (req, res) => {
