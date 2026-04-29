@@ -36,7 +36,7 @@ Deployment: Vercel(frontend), Render(Backend)
 
 **Live Demo**
 
-
+https://smart-ngo-ten.vercel.app/
 
 **Demo Video**
 
