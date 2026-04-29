@@ -36,19 +36,15 @@ Deployment: Vercel(frontend), Render(Backend)
 
 **Live Demo**
 
-(Add your Vercel link here)
+
 
 **Demo Video**
 
-(Add your video link here)
+https://drive.google.com/file/d/109J9TVofuLUWu_tRjvPIWchP-4DWp319/view?usp=drivesdk
 
 **Repository**
 
 https://github.com/Prashamjain24/smart-ngo
-
-**Screenshots**
-
-(Add screenshots of dashboard, matching system, login page, etc.)
 
 **Setup Instructions**
 
